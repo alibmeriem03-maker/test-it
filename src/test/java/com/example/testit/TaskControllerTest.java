@@ -33,10 +33,11 @@ class TaskControllerTest {
 
     private Long userId;
 
+
     @BeforeEach
     void setUp() {
         // Créer un utilisateur de test en DB
-        User user = new User("testuser");
+        User user = new User("testuser", "{noop}testpass", "ROLE_USER");
         userRepository.save(user);
         userId = user.getId();
         // Set current user for auth
@@ -60,8 +61,8 @@ class TaskControllerTest {
             """;
 
         mockMvc.perform(post("/tasks")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(taskJson))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(taskJson))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.title").value("Test Task"))
                 .andExpect(jsonPath("$.status").value("OUVERT"));
